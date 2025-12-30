@@ -1,0 +1,60 @@
+<h1>About Page</h1>
+
+<p>Текущий пользователь: <strong><%= current_user.email %></strong> 
+</p>
+
+<% case current_user.role %>
+<% when 'user' %>
+  <h2>Ваша информация:</h2>
+<% when 'superuser' %>
+  <h2>Обычные пользователи:</h2>
+<% when 'admin' %>
+  <h2>Все пользователи (с хешами паролей):</h2>
+<% else %>
+  <h2>Информация (неизвестная роль: <%= current_user.role %>)</h2>
+<% end %>
+
+<table border="1" style="width: 100%; border-collapse: collapse; margin-top: 20px;">
+  <thead>
+    <tr style="background: #f2f2f2;">
+      <% if current_user.role == 'admin' || current_user.role == 'superuser' %>
+        <th style="padding: 10px;">ID</th>
+      <% end %>
+      <th style="padding: 10px;">Email</th>
+      <th style="padding: 10px;">Роль</th>
+      <% if current_user.role == 'admin' %>
+        <th style="padding: 10px;">Хеш пароля</th>
+      <% end %>
+    </tr>
+  </thead>
+  <tbody>
+    <% @users.each do |user| %>
+      <tr>
+        <% if current_user.role == 'admin' || current_user.role == 'superuser' %>
+          <td style="padding: 10px;"><%= user.id %></td>
+        <% end %>
+        <td style="padding: 10px;"><%= user.email %></td>
+        <td style="padding: 10px;">
+          <span style="padding: 3px 8px; border-radius: 3px; 
+                background-color: <%= case user.role.to_s
+                                      when 'user' then '#e3f2fd' 
+                                      when 'superuser' then '#e8e8e8' 
+                                      when 'admin' then '#ffcccc' 
+                                      else '#f0f0f0'
+                                      end %>;
+                color: <%= user.role.to_s == 'admin' ? '#cc0000' : 'black' %>;
+                font-weight: bold;">
+            <%= user.role.to_s %>
+            <% if user == current_user %>
+              <span style="color: green;">(вы)</span>
+            <% end %>
+          </span>
+        <% if current_user.role == 'admin' %>
+          <td style="padding: 10px; font-size: 10px; font-family: monospace;">
+            <%= user.password_digest %>
+          </td>
+        <% end %>
+      </tr>
+    <% end %>
+  </tbody>
+</table>

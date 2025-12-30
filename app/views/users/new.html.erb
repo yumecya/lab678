@@ -1,0 +1,80 @@
+<h1>Регистрация</h1>
+
+<% if @user.errors.any? %>
+  <div style="color: red; background: #ffe6e6; padding: 10px; margin-bottom: 15px; border-radius: 4px;">
+    <h3>Ошибки:</h3>
+    <ul>
+      <% @user.errors.full_messages.each do |message| %>
+        <li><%= message %></li>
+      <% end %>
+    </ul>
+  </div>
+<% end %>
+
+<%= form_with(model: @user, url: register_path, local: true) do |form| %>
+  <div style="margin-bottom: 15px;">
+    <%= form.label :email, 'Email:' %>
+    <%= form.email_field :email, required: true, style: "width: 100%; max-width: 400px; padding: 8px; border: 1px solid #ddd; border-radius: 4px;" %>
+  </div>
+  
+  <div style="margin-bottom: 15px;">
+    <%= form.label :password, 'Пароль:' %>
+    <%= form.password_field :password, required: true, style: "width: 100%; max-width: 400px; padding: 8px; border: 1px solid #ddd; border-radius: 4px;" %>
+    <small style="color: #666;">Минимум 6 символов</small>
+  </div>
+  
+  <div style="margin-bottom: 15px;">
+    <%= form.label :password_confirmation, 'Подтверждение пароля:' %>
+    <%= form.password_field :password_confirmation, required: true, style: "width: 100%; max-width: 400px; padding: 8px; border: 1px solid #ddd; border-radius: 4px;" %>
+  </div>
+  
+  <div style="margin-bottom: 20px;">
+  <%= form.label :role, 'Выберите роль:' %>
+  <%= form.select :role, 
+      @available_roles,
+      { include_blank: false },
+      { 
+        style: "width: 100%; max-width: 400px; padding: 8px; border: 1px solid #ddd; border-radius: 4px;",
+        name: 'user[role]'  # Явно указываем имя
+      } %>
+</div>
+  
+  <div>
+    <%= form.submit 'Зарегистрироваться', 
+          style: "padding: 10px 20px; background: #28a745; color: white; border: none; border-radius: 4px; cursor: pointer; font-weight: bold;" %>
+    <%= link_to 'Отмена', root_path, 
+          style: "margin-left: 10px; padding: 10px 20px; background: #6c757d; color: white; text-decoration: none; border-radius: 4px;" %>
+  </div>
+<% end %>
+
+<div style="margin-top: 30px; padding: 15px; background: #f5f5f5; border-radius: 4px; max-width: 500px;">
+  <h3>Описание ролей:</h3>
+  <ul>
+    <li>
+      <strong style="color: #333;">user (обычный пользователь):</strong>
+      <ul>
+        <li>Хедер: белый</li>
+        <li>На странице About: видит только свои данные</li>
+      </ul>
+    </li>
+    <li>
+      <strong style="color: #666;">superuser (привилегированный):</strong>
+      <ul>
+        <li>Хедер: серый</li>
+        <li>На странице About: видит всех обычных пользователей</li>
+      </ul>
+    </li>
+    <li>
+      <strong style="color: #000;">admin (администратор):</strong>
+      <ul>
+        <li>Хедер: черный</li>
+        <li>На странице About: видит всех пользователей с хешами паролей</li>
+        <li>Доступ к списку всех пользователей</li>
+      </ul>
+    </li>
+  </ul>
+  
+  <p style="margin-top: 15px; padding-top: 15px; border-top: 1px solid #ddd;">
+    Уже есть аккаунт? <%= link_to 'Войдите здесь', login_path %>
+  </p>
+</div>

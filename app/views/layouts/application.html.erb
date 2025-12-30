@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>MyApp</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <%= csrf_meta_tags %>
+  <%= csp_meta_tag %>
+  
+  <%= stylesheet_link_tag "application", "data-turbo-track": "reload" %>
+  <style>
+    header {
+      padding: 1rem;
+      transition: background-color 0.3s;
+    }
+
+    header {
+    padding: 1rem;
+    transition: background-color 0.3s;
+    border-bottom: 2px solid #ccc;
+  }
+  
+  .header-user { 
+    background-color: white !important; 
+    color: black !important;
+  }
+  
+  .header-superuser { 
+    background-color: #808080 !important;  /* Явный серый */
+    color: white !important;
+  }
+  
+  .header-admin { 
+    background-color: #000000 !important;  /* Явный черный */
+    color: white !important;
+  }
+  
+  nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+  
+  .nav-links {
+    display: flex;
+    gap: 1rem;
+    align-items: center;
+  }
+
+  .debug-info {
+    background: yellow;
+    padding: 5px;
+    margin: 5px 0;
+    font-size: 12px;
+  }
+
+  .role-badge {
+    padding: 3px 8px;
+    border-radius: 3px;
+    font-size: 0.85em;
+    font-weight: bold;
+  }
+  
+  .role-user {
+    background-color: #e3f2fd;
+    color: #1565c0;
+  }
+  
+  .role-superuser {
+    background-color: #e8e8e8;
+    color: #424242;
+  }
+  
+  .role-admin {
+    background-color: #333;
+    color: white;
+  }
+    
+    .header-user { 
+      background-color: white; 
+      color: black;
+      border-bottom: 2px solid #ddd;
+    }
+    
+    .header-superuser { 
+      background-color: gray; 
+      color: white;
+      border-bottom: 2px solid #555;
+    }
+    
+    .header-admin { 
+      background-color: black; 
+      color: white;
+      border-bottom: 2px solid #333;
+    }
+    
+    nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+    
+    .nav-links {
+      display: flex;
+      gap: 1rem;
+      align-items: center;
+    }
+    
+    main {
+      max-width: 1200px;
+      margin: 2rem auto;
+      padding: 0 1rem;
+    }
+    
+    .alert {
+      padding: 1rem;
+      margin-bottom: 1rem;
+      border-radius: 4px;
+    }
+    
+    .alert-notice {
+      background-color: #d4edda;
+      color: #155724;
+    }
+    
+    .alert-alert {
+      background-color: #f8d7da;
+      color: #721c24;
+    }
+    
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 2rem;
+    }
+    
+    th, td {
+      border: 1px solid #ddd;
+      padding: 12px;
+      text-align: left;
+    }
+    
+    th {
+      background-color: #f4f4f4;
+      font-weight: bold;
+    }
+    
+    tr:nth-child(even) {
+      background-color: #f9f9f9;
+    }
+    
+    form {
+      max-width: 400px;
+      margin: 2rem auto;
+    }
+    
+    .field {
+      margin-bottom: 1rem;
+    }
+    
+    label {
+      display: block;
+      margin-bottom: 0.5rem;
+      font-weight: bold;
+    }
+    
+    input[type="email"],
+    input[type="password"] {
+      width: 100%;
+      padding: 0.5rem;
+      border: 1px solid #ddd;
+      border-radius: 4px;
+    }
+    
+    .actions {
+      margin-top: 1rem;
+    }
+    
+    .btn {
+      padding: 0.5rem 1rem;
+      border: none;
+      border-radius: 4px;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-block;
+    }
+    
+    .btn-primary {
+      background-color: #007bff;
+      color: white;
+    }
+    
+    .btn-danger {
+      background-color: #dc3545;
+      color: white;
+    }
+    
+    .btn-secondary {
+      background-color: #6c757d;
+      color: white;
+    }
+    
+    .user-info {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+  </style>
+</head>
+
+<body>
+  
+  <header class="<%= header_class %>">
+    <nav>
+      <div class="logo">
+        <%= link_to 'MyApp', root_path, style: "color: inherit; text-decoration: none; font-weight: bold; font-size: 1.2em;" %>
+      </div>
+      
+      <div class="nav-links">
+        <% if logged_in? %>
+          <%= link_to 'Главная', root_path, style: "color: inherit; text-decoration: none; padding: 5px 10px;" %>
+          <%= link_to 'About', about_path, style: "color: inherit; text-decoration: none; padding: 5px 10px;" %>
+          
+          <div class="user-info" style="display: flex; align-items: center; gap: 10px;">
+            <span>
+              Привет, <%= current_user.email %> 
+              (<span style="font-weight: bold;"><%= current_user.role %></span>)
+            </span>
+            <%= button_to 'Выйти', logout_path, method: :delete, 
+                  style: "padding: 5px 10px; background: #dc3545; color: white; border: none; border-radius: 3px; cursor: pointer;" %>
+          </div>
+        <% else %>
+          <%= link_to 'Войти', login_path, style: "color: #007bff; text-decoration: none; padding: 5px 10px;" %>
+          <%= link_to 'Регистрация', register_path, 
+                style: "background: #28a745; color: white; text-decoration: none; padding: 5px 15px; border-radius: 3px;" %>
+        <% end %>
+      </div>
+    </nav>
+  </header>
+  
+  <main>
+  <% if notice %>
+    <div style="background: #d4edda; color: #155724; padding: 15px; margin-bottom: 20px; border-radius: 4px; border: 1px solid #c3e6cb;">
+      <%= notice %>
+    </div>
+  <% end %>
+  
+  <% if alert %>
+    <div style="background: #f8d7da; color: #721c24; padding: 15px; margin-bottom: 20px; border-radius: 4px; border: 1px solid #f5c6cb;">
+      <%= alert %>
+    </div>
+  <% end %>
+  
+  <%= yield %>
+</main>
+</body>
+</html>

@@ -1,0 +1,22 @@
+<h1>Вход в систему</h1>
+
+<%= form_tag login_path do %>
+  <div style="margin-bottom: 15px;">
+    <%= label_tag :email, 'Email:' %>
+    <%= email_field_tag :email, nil, required: true, style: "width: 100%; max-width: 400px; padding: 8px; border: 1px solid #ddd; border-radius: 4px;" %>
+  </div>
+  
+  <div style="margin-bottom: 20px;">
+    <%= label_tag :password, 'Пароль:' %>
+    <%= password_field_tag :password, nil, required: true, style: "width: 100%; max-width: 400px; padding: 8px; border: 1px solid #ddd; border-radius: 4px;" %>
+  </div>
+  
+  <div>
+    <%= submit_tag 'Войти', style: "padding: 10px 20px; background: #007bff; color: white; border: none; border-radius: 4px; cursor: pointer; font-weight: bold;" %>
+    <%= link_to 'Отмена', root_path, style: "margin-left: 10px; padding: 10px 20px; background: #6c757d; color: white; text-decoration: none; border-radius: 4px;" %>
+  </div>
+<% end %>
+
+<div style="margin-top: 30px; padding: 15px; background: #f5f5f5; border-radius: 4px; max-width: 500px;">
+  <p>Нет аккаунта? <%= link_to 'Зарегистрируйтесь здесь', register_path %></p>
+</div>

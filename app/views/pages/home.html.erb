@@ -1,0 +1,51 @@
+<% if logged_in? %>
+  <div style="background: #f8f9fa; padding: 20px; border-radius: 4px; margin-bottom: 20px;">
+    <p>Вы вошли как: <strong><%= current_user.email %></strong> 
+      (<span style="padding: 3px 8px; border-radius: 3px; 
+          background-color: <%= case current_user.role 
+                                when 'user' then '#e3f2fd' 
+                                when 'superuser' then '#e8e8e8' 
+                                when 'admin' then '#333' 
+                                end %>;
+          color: <%= current_user.role == 'admin' ? 'white' : 'black' %>;">
+        <%= current_user.role %>
+      </span>)
+    </p>
+    <p>Цвет хедера: <span style="padding: 5px 10px; background-color: <%= header_color %>; border: 1px solid #ccc; border-radius: 3px;"><%= header_color %></span></p>
+  </div>
+  
+<% else %>
+  <div style="background: #e7f3ff; padding: 20px; border-radius: 4px; margin-bottom: 20px;">
+    <h2>Добро пожаловать!</h2>
+    <p>Это демонстрационное приложение с системой ролей. Вы можете зарегистрироваться с любой ролью для тестирования.</p>
+  </div>
+  
+  <div style="display: flex; gap: 15px; margin-top: 20px; flex-wrap: wrap;">
+    <%= link_to 'Войти в систему', login_path, 
+          style: "padding: 15px 25px; background: #007bff; color: white; text-decoration: none; border-radius: 4px; font-weight: bold; text-align: center; flex: 1; min-width: 200px;" %>
+    
+    <%= link_to 'Зарегистрироваться', register_path, 
+          style: "padding: 15px 25px; background: #28a745; color: white; text-decoration: none; border-radius: 4px; font-weight: bold; text-align: center; flex: 1; min-width: 200px;" %>
+  </div>
+  
+  <div style="margin-top: 30px; padding: 20px; background: #f5f5f5; border-radius: 4px;">
+    <h3>Возможности приложения:</h3>
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px; margin-top: 15px;">
+      <div style="background: white; padding: 15px; border-radius: 4px; border-left: 4px solid #007bff;">
+        <h4>Три типа пользователей</h4>
+        <p>При регистрации можно выбрать одну из трех ролей с разными правами доступа.</p>
+      </div>
+      
+      <div style="background: white; padding: 15px; border-radius: 4px; border-left: 4px solid #28a745;">
+        <h4>Динамический интерфейс</h4>
+        <p>Цвет хедера меняется в зависимости от роли пользователя.</p>
+      </div>
+      
+      <div style="background: white; padding: 15px; border-radius: 4px; border-left: 4px solid #17a2b8;">
+        <h4>Разные уровни доступа</h4>
+        <p>Каждая роль видит разную информацию на странице About.</p>
+      </div>
+    </div>
+  </div>
+  
+<% end %>
